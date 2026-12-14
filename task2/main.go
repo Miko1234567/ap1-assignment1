@@ -5,10 +5,8 @@ import (
 	"fmt"
 )
 
-// Money is an amount in tenge.
 type Money int
 
-// String groups digits in threes with spaces and keeps the sign.
 func (m Money) String() string {
 	sign := ""
 	value := int(m)
@@ -33,10 +31,6 @@ type Account struct {
 	Fines    Money
 }
 
-// Borrow needs a pointer receiver because it changes a.Borrowed: with a value
-// receiver it would change only a copy, and the caller would not see the new book.
-// String only reads the account, so a value receiver is enough, and it also
-// lets fmt use String for both Account and *Account.
 func (a *Account) Borrow(id int) error {
 	if a.Fines > 0 {
 		return fmt.Errorf("%s has unpaid fines of %s", a.Name, a.Fines)
@@ -51,7 +45,6 @@ func (a *Account) Borrow(id int) error {
 	return nil
 }
 
-// Return removes the book and adds a fine for every late day.
 func (a *Account) Return(id, daysLate int) error {
 	i := a.indexOf(id)
 	if i < 0 {
@@ -64,7 +57,6 @@ func (a *Account) Return(id, daysLate int) error {
 	return nil
 }
 
-// Pay reduces the fines and returns the change if the amount is larger.
 func (a *Account) Pay(amount Money) (change Money, err error) {
 	if amount <= 0 {
 		return 0, errors.New("payment must be positive")
