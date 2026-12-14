@@ -1,3 +1,5 @@
+Student: Reim Meirbek
+
 # Variant 5 (Go)
 
 - `task1` — Number report: factorization, perfect and Armstrong numbers
